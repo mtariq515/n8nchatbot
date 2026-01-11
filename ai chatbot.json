@@ -1,0 +1,113 @@
+{
+  "name": "ai chatbot",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "mode": "webhook",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -592,
+        -16
+      ],
+      "id": "287b70c7-58d6-4c32-8145-e204f701206f",
+      "name": "When chat message received",
+      "webhookId": "c15c78e3-a71d-4bd9-8b19-61a16c6d7bcb"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3,
+      "position": [
+        -384,
+        -16
+      ],
+      "id": "7576a480-650e-4f7d-bf4e-86670c9a3f89",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -400,
+        160
+      ],
+      "id": "e6612c20-7f6c-407b-8e13-6fa980c507c1",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "Ui2ZWNT6WuFWRUkS",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        -288,
+        160
+      ],
+      "id": "f64c00c7-3d57-4a63-8421-66d1692de6d7",
+      "name": "Simple Memory"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "versionId": "458c4636-cb98-486e-91b5-0d43161cb745",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "edcb7db5efb9b1d911807688d420d36e1480ee5b9b8a35825cd8b9174279b16a"
+  },
+  "id": "T94SuS1K1UGXz2d5",
+  "tags": []
+}
